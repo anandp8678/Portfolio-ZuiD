@@ -38,21 +38,33 @@ export const passions = [
     index: '01',
     title: 'Web Development',
     icon: 'web',
+    description:
+      'Building responsive full-stack web apps with clean REST APIs, role-based access, and reliable databases.',
+    tags: ['React', 'Angular', 'Django', 'Node.js'],
   },
   {
     index: '02',
     title: 'App Development',
     icon: 'app',
+    description:
+      'Crafting cross-platform mobile experiences with smooth navigation, clean state flow, and cloud-backed features.',
+    tags: ['Flutter', 'Dart', 'Firebase'],
   },
   {
     index: '03',
     title: 'Cybersecurity',
     icon: 'security',
+    description:
+      'Exploring secure coding, access control, and system hardening to keep web and backend workflows resilient.',
+    tags: ['Auth & RBAC', 'Linux', 'App Security'],
   },
   {
     index: '04',
     title: 'UI/UX Design',
     icon: 'design',
+    description:
+      'Designing intuitive interfaces with clear visual hierarchy, accessible contrast, and purposeful interaction.',
+    tags: ['Figma', 'Design Systems', 'Responsive UI'],
   },
 ]
 

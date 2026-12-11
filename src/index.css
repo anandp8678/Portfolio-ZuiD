@@ -344,34 +344,128 @@ section{ position:relative; padding-block: clamp(88px, 12vw, 156px); }
 .scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--ink-faint), transparent); }
 
 /* ============================================================
-   PASSIONS
+   PASSIONS (2x2 SpotlightCard Grid)
    ============================================================ */
 .passion-grid{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:1px;
-  background:var(--line);
-  border:1px solid var(--line);
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
 }
-.passion-card{
-  background:var(--void);
-  padding:36px 28px;
-  transition: background var(--dur-s) var(--ease);
+.spotlight-card{
   position:relative;
+  border-radius:12px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%),
+    var(--surface);
+  border:1px solid var(--line);
+  overflow:hidden;
+  transition: transform var(--dur-s) var(--ease), background var(--dur-s) var(--ease);
 }
-.passion-card:hover{ background:var(--surface-2); }
-.passion-card .icon{
-  width:34px; height:34px;
-  margin-bottom:26px;
+.spotlight-card:hover{
+  transform:translateY(-2px);
+  background:var(--surface-2);
+}
+.spotlight-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  padding:1px;
+  border-radius:inherit;
+  background:radial-gradient(
+    320px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+    rgba(232,70,96,0.85),
+    rgba(232,70,96,0.22) 45%,
+    transparent 70%
+  );
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  opacity:var(--spot-border, 0);
+  transition:opacity var(--dur-s) var(--ease);
+  pointer-events:none;
+  z-index:2;
+}
+.spotlight-card::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(232,70,96,0.14),
+    transparent 65%
+  );
+  opacity:var(--spot-inner, 0);
+  transition:opacity var(--dur-s) var(--ease);
+  pointer-events:none;
+  z-index:0;
+}
+.spotlight-card__inner{
+  position:relative;
+  z-index:1;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  padding:32px;
+}
+.passion-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:24px;
+}
+.passion-icon-wrap{
+  width:46px;
+  height:46px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(232,70,96,0.1);
+  border:1px solid rgba(232,70,96,0.28);
   color:var(--crimson-bright);
-  transition:transform var(--dur-s) var(--ease);
+  transition:transform var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease), background var(--dur-s) var(--ease);
 }
-.passion-card:hover .icon{ transform:translateY(-2px); }
-.passion-card h3{ margin-bottom:10px; }
-.passion-card p{ font-size:0.92rem; max-width:none; }
+.spotlight-card:hover .passion-icon-wrap{
+  transform:translateY(-2px);
+  background:rgba(232,70,96,0.16);
+  border-color:rgba(232,70,96,0.5);
+}
+.passion-icon-wrap .icon{
+  width:22px;
+  height:22px;
+}
 .passion-index{
-  position:absolute; top:32px; right:28px;
-  font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-faint);
+  font-family:var(--font-mono);
+  font-size:0.78rem;
+  color:var(--ink-faint);
+}
+.passion-card h3{
+  font-size:clamp(1.2rem, 1.8vw, 1.45rem);
+  margin-bottom:10px;
+}
+.passion-card p{
+  font-size:0.95rem;
+  line-height:1.65;
+  color:var(--ink-dim);
+  max-width:none;
+  margin-bottom:22px;
+}
+.passion-tags{
+  margin-top:auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.passion-tags span{
+  font-family:var(--font-mono);
+  font-size:0.72rem;
+  color:var(--ink-dim);
+  padding:5px 10px;
+  border:1px solid var(--line);
+  border-radius:var(--r-s);
+  background:rgba(11,11,15,0.45);
 }
 
 /* ============================================================
@@ -617,7 +711,7 @@ footer{
   .hero{ padding-bottom:84px; }
   .hero-grid{ grid-template-columns:1fr; gap:40px; }
   .hero-card{ justify-content:flex-start; }
-  .passion-grid{ grid-template-columns:repeat(2,1fr); }
+  .passion-grid{ grid-template-columns:repeat(2,1fr); gap:16px; }
   .about-grid{ grid-template-columns:1fr; gap:40px; }
   .skills-grid{ grid-template-columns:repeat(2,1fr); gap:32px; }
   .project{ grid-template-columns:1fr; gap:28px; }
@@ -631,6 +725,7 @@ footer{
 @media (max-width: 560px){
   section{ padding-block:64px; }
   .passion-grid{ grid-template-columns:1fr; }
+  .spotlight-card__inner{ padding:24px; }
   .skills-grid{ grid-template-columns:1fr; }
   .cert-grid{ grid-template-columns:1fr; }
   .hero-actions{ flex-direction:column; align-items:stretch; }

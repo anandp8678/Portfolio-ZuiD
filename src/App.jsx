@@ -1,4 +1,5 @@
 import Navbar from './components/Navbar.jsx'
+import ClickSpark from './components/ClickSpark.jsx'
 import Hero from './components/Hero.jsx'
 import Passions from './components/Passions.jsx'
 import About from './components/About.jsx'
@@ -14,7 +15,7 @@ import Footer from './components/Footer.jsx'
 
 export default function App() {
   return (
-    <>
+    <ClickSpark>
       <Navbar />
       <Hero />
       <Passions />
@@ -28,6 +29,6 @@ export default function App() {
       <Beyond />
       <Contact />
       <Footer />
-    </>
+    </ClickSpark>
   )
 }

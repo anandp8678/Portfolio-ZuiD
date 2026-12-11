@@ -12,8 +12,8 @@ export default function Beyond() {
           </div>
           <h2>Languages I speak.</h2>
           <div className="chip-row">
-            {languagesKnown.map((lang) => (
-              <span className="chip" key={lang}>
+            {languagesKnown.map((lang, i) => (
+              <span className="chip" key={lang} style={{ transitionDelay: `${i * 40}ms` }}>
                 {lang}
               </span>
             ))}
@@ -33,8 +33,8 @@ export default function Beyond() {
           </div>
           <h2>Hobbies & Interests</h2>
           <div className="chip-row">
-            {hobbies.map((hobby) => (
-              <span className="chip" key={hobby}>
+            {hobbies.map((hobby, i) => (
+              <span className="chip" key={hobby} style={{ transitionDelay: `${i * 40}ms` }}>
                 {hobby}
               </span>
             ))}

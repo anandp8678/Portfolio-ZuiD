@@ -1,13 +1,14 @@
 import { certifications } from '../data/content.js'
-import { IconExternal } from './Icons.jsx'
 import Reveal from './Reveal.jsx'
+import SpotlightCard from './SpotlightCard.jsx'
 
 function CertificateCard({ cert }) {
   return (
-    <div className="cert-card">
+    <SpotlightCard className="cert-card">
+      <span className="cert-badge mono">Credential</span>
       <div className="cert-name">{cert.name}</div>
       <div className="cert-issuer">{cert.issuer}</div>
-    </div>
+    </SpotlightCard>
   )
 }
 
@@ -25,11 +26,7 @@ export default function Certifications() {
           </div>
         </Reveal>
 
-        <Reveal
-          delay={80}
-          className="cert-grid"
-          style={{ paddingInline: 0, maxWidth: 'var(--max)', marginInline: 'auto' }}
-        >
+        <Reveal delay={80} className="cert-grid">
           {certifications.map((cert, i) => (
             <CertificateCard key={i} cert={cert} />
           ))}

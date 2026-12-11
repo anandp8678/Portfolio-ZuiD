@@ -239,8 +239,8 @@ section{ position:relative; padding-block: clamp(88px, 12vw, 156px); }
   height:100%;
   border-radius:16px;
   overflow:hidden;
-  border:1px solid rgba(255,255,255,0.16);
-  background:rgba(11,11,15,0.65);
+  border:1px solid rgba(232,70,96,0.3);
+  background:#08080b;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -268,7 +268,7 @@ section{ position:relative; padding-block: clamp(88px, 12vw, 156px); }
   inset-inline:0;
   bottom:0;
   padding:40px 16px 14px;
-  background:linear-gradient(to top, rgba(8,8,12,0.9) 0%, rgba(8,8,12,0.45) 55%, transparent 100%);
+  background:linear-gradient(to top, rgba(8,8,10,0.94) 0%, rgba(32,6,14,0.52) 55%, transparent 100%);
   display:flex;
   align-items:baseline;
   justify-content:space-between;
@@ -277,7 +277,7 @@ section{ position:relative; padding-block: clamp(88px, 12vw, 156px); }
 .profile-card__label{
   font-family:var(--font-mono);
   font-size:0.72rem;
-  color:var(--ink-dim);
+  color:var(--crimson-bright);
 }
 .profile-card__loc{
   font-family:var(--font-mono);

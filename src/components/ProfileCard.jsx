@@ -15,15 +15,22 @@ export default function ProfileCard() {
       className="profile-card"
       theme="dark"
       webcam={false}
-      tint="#ffffff"
+      tint="#e84660"
       metalness={1}
       roughness={0.3}
       blurStrength={6}
-      shine={1}
-      glare={0.5}
+      shine={1.15}
+      bevel={4}
+      glare={0.6}
       width={320}
       height={460}
       radius={22}
+      style={{
+        '--rc-base': '#08080b',
+        '--rc-rim': 'rgba(232, 70, 96, 0.34)',
+        '--rc-rim-highlight': 'rgba(232, 70, 96, 0.58)',
+        '--rc-shadow': '0 24px 48px -18px rgba(0, 0, 0, 0.92), 0 0 36px -10px rgba(232, 70, 96, 0.28)',
+      }}
     >
       <div className="profile-card__frame">
         {hasImage ? (

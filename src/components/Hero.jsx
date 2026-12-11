@@ -1,5 +1,6 @@
 import { profile, isValidUrl } from '../data/content.js'
 import { IconGitHub, IconLinkedIn, IconMail } from './Icons.jsx'
+import ProfileCard from './ProfileCard.jsx'
 
 export default function Hero() {
   return (
@@ -48,6 +49,10 @@ export default function Hero() {
               Email
             </a>
           </div>
+        </div>
+
+        <div className="hero-card">
+          <ProfileCard />
         </div>
       </div>
 

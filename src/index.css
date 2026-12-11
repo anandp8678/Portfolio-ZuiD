@@ -230,13 +230,16 @@ section{ position:relative; padding-block: clamp(88px, 12vw, 156px); }
   display:flex;
   justify-content:center;
 }
+.profile-card .reflective-card__content{
+  padding:8px;
+}
 .profile-card__frame{
-  flex:1;
-  min-height:0;
-  margin:16px 0;
-  border-radius:14px;
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:16px;
   overflow:hidden;
-  border:1px solid rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.16);
   background:rgba(11,11,15,0.65);
   display:flex;
   align-items:center;
@@ -250,40 +253,37 @@ section{ position:relative; padding-block: clamp(88px, 12vw, 156px); }
 }
 .profile-card__fallback{
   display:flex;
-  flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  text-align:center;
-  padding:20px;
 }
 .profile-card__fallback span{
   font-family:var(--font-display);
-  font-size:2.4rem;
+  font-size:2.6rem;
   font-weight:700;
   color:var(--ink);
   letter-spacing:0.04em;
 }
-.profile-card__fallback small{
+.profile-card__overlay{
+  position:absolute;
+  inset-inline:0;
+  bottom:0;
+  padding:40px 16px 14px;
+  background:linear-gradient(to top, rgba(8,8,12,0.9) 0%, rgba(8,8,12,0.45) 55%, transparent 100%);
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+}
+.profile-card__label{
   font-family:var(--font-mono);
   font-size:0.72rem;
-  color:var(--ink-faint);
-}
-.profile-card__meta{
-  flex:none;
-}
-.profile-card__footer{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-top:14px;
-  padding-top:12px;
-  border-top:1px solid rgba(255,255,255,0.1);
+  color:var(--ink-dim);
 }
 .profile-card__loc{
   font-family:var(--font-mono);
-  font-size:0.78rem;
-  color:var(--rc-ink);
+  font-size:0.8rem;
+  font-weight:500;
+  color:var(--ink);
 }
 .hero-eyebrow{
   display:flex; align-items:center; gap:12px;

@@ -1,12 +1,10 @@
 import { useState } from 'react'
-import { HugeiconsIcon } from '@hugeicons/react'
-import { CheckmarkBadge01Icon } from '@hugeicons/core-free-icons'
 import { profile } from '../data/content.js'
 import ReflectiveCard from './ReflectiveCard.jsx'
 
 /**
- * Interactive metallic profile card wrapping React Bits' ReflectiveCard
- * with Anand's portrait, role, availability status, and a clean fallback.
+ * Minimal interactive metallic profile card displaying Anand's portrait
+ * across the card with a subtle location overlay.
  */
 export default function ProfileCard() {
   const [imgFailed, setImgFailed] = useState(false)
@@ -14,6 +12,7 @@ export default function ProfileCard() {
 
   return (
     <ReflectiveCard
+      className="profile-card"
       theme="dark"
       webcam={false}
       tint="#ffffff"
@@ -26,38 +25,22 @@ export default function ProfileCard() {
       height={460}
       radius={22}
     >
-      <div className="reflective-card__header">
-        <span className="reflective-card__badge">
-          <HugeiconsIcon icon={CheckmarkBadge01Icon} size={16} strokeWidth={1.8} />
-          {profile.cardBadge}
-        </span>
-        <span className="reflective-card__status">
-          <span className="reflective-card__dot" />
-          {profile.status}
-        </span>
-      </div>
-
       <div className="profile-card__frame">
         {hasImage ? (
           <img
             src={profile.image}
-            alt={`${profile.name} portrait`}
+            alt={profile.name}
             className="profile-card__photo"
             onError={() => setImgFailed(true)}
           />
         ) : (
           <div className="profile-card__fallback" aria-label={profile.name}>
             <span>AP</span>
-            <small>Add public/profile.jpg</small>
           </div>
         )}
-      </div>
 
-      <div className="profile-card__meta">
-        <h3 className="reflective-card__name">{profile.name}</h3>
-        <p className="reflective-card__role">{profile.role}</p>
-        <div className="profile-card__footer">
-          <span className="reflective-card__label">Based in</span>
+        <div className="profile-card__overlay">
+          <span className="profile-card__label">Based in</span>
           <span className="profile-card__loc">{profile.location}</span>
         </div>
       </div>

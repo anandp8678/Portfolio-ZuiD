@@ -8,8 +8,6 @@ export const profile = {
   name: 'Anand P',
   initials: 'Zuid',
   role: 'Computer Science Engineer',
-  cardBadge: 'Portfolio',
-  status: 'Open to work',
   image: '/profile.jpg',
   headline: {
     line1: 'Anand P',

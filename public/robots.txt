@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace with your deployed site URL once live:
+# Sitemap: https://your-domain.com/sitemap.xml
